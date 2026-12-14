@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dipora — Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Two-column shop layout: sidebar + products */
+    .shop-layout {
+      max-width: 1100px; margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2.5rem;
+    }
+
+    /* Sidebar filter cards */
+    .sidebar-card {
+      background-color: var(--cream2);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem; margin-bottom: 1rem;
+    }
+    .sidebar-card h3 {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--forest); margin-bottom: 0.75rem;
+      padding-bottom: 0.6rem; border-bottom: 1px solid var(--border);
+    }
+
+    /* Search input */
+    .search-wrap { position: relative; }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #aaa; }
+    .search-input {
+      width: 100%; background-color: white;
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 12px 9px 32px; font-size: 13px;
+      font-family: 'DM Sans', sans-serif; color: var(--cacao); outline: none;
+    }
+    .search-input:focus { border-color: var(--leaf); }
+
+    /* Filter buttons */
+    .filter-btn {
+      display: inline-block; margin: 3px; padding: 5px 12px;
+      border-radius: 20px; font-size: 12px; font-weight: 500;
+      border: 1px solid var(--border); background-color: white;
+      cursor: pointer; color: var(--muted);
+    }
+    .filter-btn.active {
+      background-color: var(--forest); color: var(--cream); border-color: var(--forest);
+    }
+
+    /* Products area */
+    .products-header {
+      display: flex; align-items: center;
+      justify-content: space-between; margin-bottom: 1.5rem;
+    }
+    .products-count { font-size: 14px; color: var(--muted); }
+    .products-count span { font-weight: 700; color: var(--forest); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) { .shop-layout { grid-template-columns: 1fr; } .products-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 500px)  { .products-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Dipora</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin-login.html">Admin</a>
+      <a href="checkout.html" class="nav-cart">🛒 Cart</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Products</div>
+    <h1>Our Products</h1>
+    <p>Fresh-dipped and freeze-dried chocolate fruit — crafted daily in Saudi Arabia.</p>
+  </div>
+</div>
+
+<div class="shop-layout">
+
+  <!-- Sidebar: filters (static display — filter logic added in final project) -->
+  <aside>
+    <div class="sidebar-card">
+      <h3>Search</h3>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Search products…">
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Type</h3>
+      <span class="filter-btn active">All</span>
+      <span class="filter-btn">Fresh Dipped</span>
+      <span class="filter-btn">Freeze-Dried</span>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Fruit</h3>
+      <span class="filter-btn active">All</span>
+      <span class="filter-btn">Strawberry</span>
+      <span class="filter-btn">Mango</span>
+      <span class="filter-btn">Raspberry</span>
+      <span class="filter-btn">Banana</span>
+      <span class="filter-btn">Blueberry</span>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Chocolate</h3>
+      <span class="filter-btn active">All</span>
+      <span class="filter-btn">Dark</span>
+      <span class="filter-btn">Milk</span>
+      <span class="filter-btn">White</span>
+    </div>
+  </aside>
+
+  <!-- Products grid — hardcoded (DB-connected in final project) -->
+  <main>
+    <div class="products-header">
+      <div class="products-count">Showing <span>8</span> products</div>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Product 1: Fresh Strawberry -->
+      <div class="product-card">
+        <a href="product-details.html?id=1">
+          <div class="card-img">
+            <span class="card-badge tag-feat">Featured</span>
+            <img src="images/3.png" alt="Milk Chocolate Strawberry">
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-type">Fresh Dipped</div>
+          <div class="card-name">Milk Chocolate Strawberry</div>
+          <div class="card-desc">Juicy strawberries hand-dipped in creamy milk and white chocolate. Served fresh daily.</div>
+          <div class="card-footer">
+            <div class="card-price">SAR 65</div>
+            <a href="product-details.html?id=1" class="card-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2: Fresh Raspberry -->
+      <div class="product-card">
+        <a href="product-details.html?id=2">
+          <div class="card-img">
+            <span class="card-badge tag-feat">Featured</span>
+            <img src="images/4.png" alt="Milk Chocolate Raspberry">
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-type">Fresh Dipped</div>
+          <div class="card-name">Milk Chocolate Raspberry</div>
+          <div class="card-desc">Fresh raspberries dipped in milk and white chocolate for a perfectly tart-sweet bite.</div>
+          <div class="card-footer">
+            <div class="card-price">SAR 70</div>
+            <a href="product-details.html?id=2" class="card-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3: Fresh Banana -->
+      <div class="product-card">
+        <a href="product-details.html?id=3">
+          <div class="card-img">
+            <span class="card-badge tag-feat">Featured</span>
+            <img src="images/1.png" alt="Peanut Butter Banana">
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-type">Fresh Dipped</div>
+          <div class="card-name">Peanut Butter Banana</div>
+          <div class="card-desc">Fresh banana bites coated in rich peanut butter milk chocolate. A crowd favourite.</div>
+          <div class="card-footer">
+            <div class="card-price">SAR 68</div>
+            <a href="product-details.html?id=3" class="card-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4: Fresh Blueberry -->
+      <div class="product-card">
+        <a href="product-details.html?id=4">
+          <div class="card-img">
+            <img src="images/6.png" alt="Milk Chocolate Blueberry">
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-type">Fresh Dipped</div>
+          <div class="card-name">Milk Chocolate Blueberry</div>
+          <div class="card-desc">Fresh blueberries dipped in velvety milk and white chocolate. Sweet and fruity.</div>
+          <div class="card-footer">
+            <div class="card-price">SAR 68</div>
+            <a href="product-details.html?id=4" class="card-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5: Fresh Cherry -->
+      <div class="product-card">
+        <a href="product-details.html?id=5">
+          <div class="card-img">
+            <img src="images/2.png" alt="Milk Chocolate Cherry">
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-type">Fresh Dipped</div>
+          <div class="card-name">Milk Chocolate Cherry</div>
+          <div class="card-desc">Plump fresh cherries enrobed in smooth milk and white chocolate. Irresistibly rich.</div>
+          <div class="card-footer">
+            <div class="card-price">SAR 72</div>
+            <a href="product-details.html?id=5" class="card-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6: Freeze-Dried Strawberry -->
+      <div class="product-card">
+        <a href="product-details.html?id=6">
+          <div class="card-img">
+            <img src="images/8.png" alt="Freeze-Dried Milk Chocolate Strawberry">
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-type">Freeze-Dried</div>
+          <div class="card-name">Milk Chocolate Strawberry (FD)</div>
+          <div class="card-desc">Freeze-dried strawberry pieces with a satisfying crunch, coated in milk and white chocolate.</div>
+          <div class="card-footer">
+            <div class="card-price">SAR 75</div>
+            <a href="product-details.html?id=6" class="card-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7: Freeze-Dried Raspberry -->
+      <div class="product-card">
+        <a href="product-details.html?id=7">
+          <div class="card-img">
+            <img src="images/9.png" alt="Freeze-Dried Milk Chocolate Raspberry">
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-type">Freeze-Dried</div>
+          <div class="card-name">Milk Chocolate Raspberry (FD)</div>
+          <div class="card-desc">Intensely tart freeze-dried raspberries wrapped in creamy milk and white chocolate.</div>
+          <div class="card-footer">
+            <div class="card-price">SAR 75</div>
+            <a href="product-details.html?id=7" class="card-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8: Freeze-Dried Blueberry -->
+      <div class="product-card">
+        <a href="product-details.html?id=8">
+          <div class="card-img">
+            <img src="images/10.png" alt="White Chocolate Blueberry FD">
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-type">Freeze-Dried</div>
+          <div class="card-name">White Chocolate Blueberry (FD)</div>
+          <div class="card-desc">Crunchy freeze-dried blueberries drizzled in smooth crème white chocolate. Simply divine.</div>
+          <div class="card-footer">
+            <div class="card-price">SAR 78</div>
+            <a href="product-details.html?id=8" class="card-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">Dipora</div>
+        <p>Fresh fruit. Pure chocolate.<br>Real indulgence — made in Saudi Arabia.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="products.html">All Products</a>
+        <a href="checkout.html">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">📍 Riyadh, KSA</a>
+        <a href="#">✉ hello@dipora.sa</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <span class="accent">Dipora</span>. All rights reserved.</span>
+      <span>CIS 423 · M2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

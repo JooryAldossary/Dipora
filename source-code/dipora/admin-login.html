@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dipora — Admin Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background-color: var(--forest); display: flex; flex-direction: column; min-height: 100vh; }
+    nav  { background-color: rgba(0,0,0,0.25); }
+    .back-link { font-size: 13px; color: #A8C8A0; text-decoration: none; }
+    .back-link:hover { color: var(--cream); }
+
+    .login-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .login-card {
+      background-color: var(--cream); border-radius: 20px; padding: 3rem;
+      width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .login-icon {
+      width: 64px; height: 64px; background-color: var(--forest); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; margin: 0 auto 1.5rem;
+    }
+    .login-title {
+      font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700;
+      color: var(--forest); text-align: center; margin-bottom: 0.4rem;
+    }
+    .login-sub { font-size: 14px; color: var(--muted); text-align: center; margin-bottom: 2rem; }
+
+    /* Login button — links directly to admin-manage for M2 static demo */
+    .btn-login {
+      display: block; width: 100%; background-color: var(--forest); color: var(--cream);
+      border: none; border-radius: 10px; padding: 14px;
+      font-size: 15px; font-family: 'DM Sans', sans-serif; font-weight: 700;
+      cursor: pointer; margin-top: 0.5rem; text-align: center; text-decoration: none;
+    }
+    .btn-login:hover { background-color: var(--leaf); }
+
+    .hint {
+      background-color: var(--leaf-lt); border-radius: 8px;
+      padding: 0.75rem 1rem; margin-top: 1.25rem;
+      font-size: 12px; color: var(--leaf); text-align: center;
+    }
+    .hint strong { color: var(--forest); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Dipora</a>
+    <a href="index.html" class="back-link">← Back to site</a>
+  </div>
+</nav>
+
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="login-icon">🔐</div>
+    <h1 class="login-title">Admin Login</h1>
+    <p class="login-sub">Sign in to manage your Dipora store.</p>
+
+    <!-- Login form — matches DB admins table (username, password) -->
+    <div class="form-group">
+      <label class="form-label" for="username">Username</label>
+      <input class="form-input" type="text" id="username"
+             placeholder="Enter your username" value="admin">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">Password</label>
+      <input class="form-input" type="password" id="password"
+             placeholder="Enter your password" value="admin123">
+    </div>
+
+    <!-- For M2 static demo: clicking Sign In goes straight to admin dashboard -->
+    <a href="admin-manage.html" class="btn-login">Sign In</a>
+
+    <div class="hint">
+      Demo credentials: <strong>admin</strong> / <strong>admin123</strong>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

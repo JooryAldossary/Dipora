@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dipora — Fresh Fruit. Pure Chocolate.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── Hero ── */
+    .hero {
+      background-color: var(--forest);
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .hero-content { max-width: 650px; }
+    .hero-tag {
+      display: inline-block;
+      background-color: rgba(232,197,106,0.15);
+      border: 1px solid rgba(232,197,106,0.4);
+      color: var(--honey);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 68px; font-weight: 700;
+      color: var(--cream); line-height: 1.1; margin-bottom: 1.25rem;
+    }
+    .hero h1 em { color: var(--berry); font-style: italic; }
+    .hero p { font-size: 18px; color: #A8C8A0; line-height: 1.7; margin-bottom: 2.5rem; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; }
+
+    /* ── Featured Products ── */
+    .section { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+    .sec-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; margin-bottom: 2.5rem;
+    }
+    .sec-link {
+      font-size: 13px; color: var(--leaf);
+      font-weight: 600; border-bottom: 1px solid var(--leaf); padding-bottom: 2px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    /* ── Categories ── */
+    .cats-section { background-color: var(--forest); padding: 5rem 2rem; }
+    .cats-inner { max-width: 1100px; margin: 0 auto; }
+    .cats-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px; margin-top: 2.5rem;
+    }
+    .cat-card {
+      border-radius: 16px; padding: 2.5rem;
+      display: block; text-decoration: none;
+    }
+    .cat-card:hover { opacity: 0.92; }
+    .cat-fresh  { background-color: #2E7D4F; }
+    .cat-freeze { background-color: #5a3090; }
+    .cat-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 0.5rem;
+    }
+    .cat-card p { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 1.5rem; }
+    .cat-link { font-size: 13px; color: var(--honey); font-weight: 600; }
+
+    /* ── About ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text .label {
+      font-size: 11px; color: var(--leaf); font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px; font-weight: 700; color: var(--forest);
+      margin-bottom: 1rem; line-height: 1.2;
+    }
+    .about-text p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .stat { background-color: var(--leaf-lt); border-radius: 12px; padding: 1.25rem; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--forest); }
+    .stat-label { font-size: 12px; color: var(--leaf); font-weight: 500; margin-top: 4px; }
+    .about-visual {
+      background-color: var(--forest); border-radius: 20px; min-height: 360px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; padding: 2rem; align-content: center;
+    }
+    .av-box { border-radius: 12px; height: 100px; display: flex; align-items: center; justify-content: center; }
+    .av-dot { width: 60px; height: 60px; border-radius: 50%; }
+
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid, .cats-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 44px; }
+    }
+    @media (max-width: 640px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .sec-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Dipora</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin-login.html">Admin</a>
+      <a href="checkout.html" class="nav-cart">🛒 Cart</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">✦ Fresh · Artisan · Saudi Arabia</div>
+    <h1>Fresh fruit.<br><em>Pure chocolate.</em><br>Real indulgence.</h1>
+    <p>Premium chocolate-dipped fruits crafted fresh daily.<br>
+       Two styles — Fresh Dipped &amp; Freeze-Dried — infinite joy.</p>
+    <div class="hero-btns">
+      <a href="products.html" class="btn-primary">Shop Now</a>
+      <a href="contact.html" class="btn-ghost">Find Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<div class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Our bestsellers</div>
+      <div class="sec-title">Featured Products</div>
+    </div>
+    <a href="products.html" class="sec-link">View all →</a>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Product 1 -->
+    <div class="product-card">
+      <a href="product-details.html?id=1">
+        <div class="card-img">
+          <span class="card-badge tag-feat">Featured</span>
+          <img src="images/3.png" alt="Dark Chocolate Strawberry">
+        </div>
+      </a>
+      <div class="card-body">
+        <div class="card-type">Fresh Dipped</div>
+        <div class="card-name">Dark Chocolate Strawberry</div>
+        <div class="card-desc">Juicy strawberries hand-dipped in rich Belgian dark chocolate.</div>
+        <div class="card-footer">
+          <div class="card-price">SAR 65</div>
+          <a href="product-details.html?id=1" class="card-btn">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <a href="product-details.html?id=2">
+        <div class="card-img">
+          <span class="card-badge tag-feat">Featured</span>
+          <img src="images/4.png" alt="Milk Chocolate Mango">
+        </div>
+      </a>
+      <div class="card-body">
+        <div class="card-type">Fresh Dipped</div>
+        <div class="card-name">Milk Chocolate Mango</div>
+        <div class="card-desc">Sweet mango slices wrapped in creamy milk chocolate.</div>
+        <div class="card-footer">
+          <div class="card-price">SAR 70</div>
+          <a href="product-details.html?id=2" class="card-btn">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <a href="product-details.html?id=3">
+        <div class="card-img">
+          <span class="card-badge tag-feat">Featured</span>
+          <img src="images/9.png" alt="White Chocolate Raspberry">
+        </div>
+      </a>
+      <div class="card-body">
+        <div class="card-type">Freeze-Dried</div>
+        <div class="card-name">White Chocolate Raspberry</div>
+        <div class="card-desc">Freeze-dried raspberries with intense tart flavour, coated in white chocolate.</div>
+        <div class="card-footer">
+          <div class="card-price">SAR 75</div>
+          <a href="product-details.html?id=3" class="card-btn">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <a href="product-details.html?id=4">
+        <div class="card-img">
+          <span class="card-badge tag-feat">Featured</span>
+          <img src="images/1.png" alt="Dark Chocolate Banana">
+        </div>
+      </a>
+      <div class="card-body">
+        <div class="card-type">Freeze-Dried</div>
+        <div class="card-name">Dark Chocolate Banana</div>
+        <div class="card-desc">Crunchy freeze-dried banana bites smothered in bittersweet dark chocolate.</div>
+        <div class="card-footer">
+          <div class="card-price">SAR 60</div>
+          <a href="product-details.html?id=4" class="card-btn">View Details</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="cats-section">
+  <div class="cats-inner">
+    <div class="sec-label" style="color: #6A9A72;">Explore</div>
+    <div class="sec-title" style="color: var(--cream);">Two Styles, Endless Flavour</div>
+    <div class="cats-grid">
+      <a class="cat-card cat-fresh" href="products.html">
+        <h3>Fresh Dipped</h3>
+        <p>Hand-dipped daily. Real fruit coated in premium chocolate and served at peak freshness. Best enjoyed the same day.</p>
+        <div class="cat-link">Shop Fresh →</div>
+      </a>
+      <a class="cat-card cat-freeze" href="products.html">
+        <h3>Freeze-Dried</h3>
+        <p>Intense fruit flavour locked in a light, crunchy texture. Longer shelf life, same premium chocolate coating.</p>
+        <div class="cat-link">Shop Freeze-Dried →</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="label">Our story</div>
+      <h2>Made with real fruit. Always.</h2>
+      <p>Dipora was born from a simple belief: the best chocolate treats start with real, quality fruit — no artificial flavours, no shortcuts.</p>
+      <p>Every piece is made fresh in Saudi Arabia, sourced from the finest seasonal fruits and coated in premium Belgian chocolate.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num">2</div><div class="stat-label">Product styles</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Real fruit</div></div>
+        <div class="stat"><div class="stat-num">Fresh</div><div class="stat-label">Made daily</div></div>
+        <div class="stat"><div class="stat-num">🇸🇦</div><div class="stat-label">Based in KSA</div></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="av-box" style="background-color: rgba(212,81,106,0.2);">
+        <div class="av-dot" style="background-color: #D4516A;"></div>
+      </div>
+      <div class="av-box" style="background-color: rgba(232,197,106,0.2);">
+        <div class="av-dot" style="background-color: #E8C56A;"></div>
+      </div>
+      <div class="av-box" style="background-color: rgba(46,125,79,0.2);">
+        <div class="av-dot" style="background-color: #2E7D4F;"></div>
+      </div>
+      <div class="av-box" style="background-color: rgba(139,69,19,0.2);">
+        <div class="av-dot" style="background-color: #8B4513;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">Dipora</div>
+        <p>Fresh fruit. Pure chocolate.<br>Real indulgence — made in Saudi Arabia.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="products.html">All Products</a>
+        <a href="products.html">Fresh Dipped</a>
+        <a href="products.html">Freeze-Dried</a>
+        <a href="checkout.html">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="admin-login.html">Admin</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">📍 Riyadh, KSA</a>
+        <a href="#">📞 +966 50 000 0000</a>
+        <a href="#">✉ hello@dipora.sa</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <span class="accent">Dipora</span>. All rights reserved.</span>
+      <span>CIS 423 · Web-based Systems · M2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

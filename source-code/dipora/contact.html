@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dipora — Contact Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero { text-align: center; padding: 5rem 2rem; }
+    .page-hero h1 { font-size: 48px; }
+
+    /* Two-column layout */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 3rem; max-width: 1100px; margin: 0 auto; padding: 4rem 2rem;
+    }
+
+    /* Info card */
+    .info-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--forest); margin-bottom: 1.5rem; }
+    .info-card { background-color: var(--cream2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .info-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .info-item:last-child { border-bottom: none; }
+    .info-ico { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .ico-green { background-color: var(--leaf-lt); }
+    .ico-berry { background-color: var(--berry-lt); }
+    .ico-honey { background-color: var(--honey-lt); }
+    .info-text h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #888; margin-bottom: 0.3rem; }
+    .info-text p  { font-size: 14px; color: var(--cacao); line-height: 1.6; }
+    .info-text a  { color: var(--leaf); }
+    .info-text a:hover { text-decoration: underline; }
+
+    /* Hours table */
+    .hours-card { background-color: var(--cream2); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem; }
+    .hours-card h3 { font-size: 13px; font-weight: 700; color: var(--forest); margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table td { padding: 0.35rem 0; font-size: 13px; }
+    .hours-table .day  { color: var(--muted); width: 60%; }
+    .hours-table .time { font-weight: 600; color: var(--forest); text-align: right; }
+    .today-row .day,
+    .today-row .time  { color: var(--leaf); font-weight: 700; }
+    .open-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background-color: var(--leaf-lt); color: var(--leaf);
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-top: 0.75rem;
+    }
+    .open-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--leaf); }
+
+    /* Social */
+    .social-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #888; margin-bottom: 0.75rem; }
+    .social-row { display: flex; gap: 10px; }
+    .social-btn {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--cream2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 13px; font-weight: 600; color: var(--cacao); text-decoration: none;
+    }
+    .social-btn:hover { background-color: var(--forest); color: var(--cream); border-color: var(--forest); }
+
+    /* Map */
+    .map-panel h2 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--forest); margin-bottom: 1.25rem; }
+    .map-embed { width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 16px; }
+    .map-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--forest); color: var(--cream); border-radius: 10px;
+      padding: 12px 20px; font-size: 14px; font-weight: 700; text-decoration: none; margin-top: 0.75rem;
+    }
+    .map-link:hover { background-color: var(--leaf); }
+
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } .social-row { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Dipora</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="admin-login.html">Admin</a>
+      <a href="checkout.html" class="nav-cart">🛒 Cart</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero" style="background-color: var(--forest);">
+  <h1 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--cream);margin-bottom:.75rem;">Get in Touch</h1>
+  <p style="font-size:16px;color:#A8C8A0;line-height:1.7;max-width:520px;margin:0 auto;">
+    We'd love to hear from you. Find us in Riyadh or reach out any time.
+  </p>
+</div>
+
+<div class="contact-grid">
+
+  <!-- Store info -->
+  <div>
+    <h2 class="info-title">Store Information</h2>
+
+    <div class="info-card">
+      <div class="info-item">
+        <div class="info-ico ico-green">📍</div>
+        <div class="info-text">
+          <h4>Address</h4>
+          <p>King Fahd Road, Al Olaya District<br>Riyadh, Saudi Arabia 12214</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-ico ico-berry">📞</div>
+        <div class="info-text">
+          <h4>Phone</h4>
+          <p><a href="tel:+966500000000">+966 50 000 0000</a></p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-ico ico-honey">✉️</div>
+        <div class="info-text">
+          <h4>Email</h4>
+          <p><a href="mailto:hello@dipora.sa">hello@dipora.sa</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Working hours using HTML table (Week 4) -->
+    <div class="hours-card">
+      <h3>Working Hours</h3>
+      <table class="hours-table">
+        <tr>
+          <td class="day">Saturday – Thursday</td>
+          <td class="time">10:00 AM – 10:00 PM</td>
+        </tr>
+        <tr class="today-row">
+          <td class="day">Friday</td>
+          <td class="time">2:00 PM – 11:00 PM</td>
+        </tr>
+        <tr>
+          <td class="day">Public Holidays</td>
+          <td class="time">Check social media</td>
+        </tr>
+      </table>
+      <div class="open-badge"><div class="open-dot"></div>Open Now</div>
+    </div>
+
+    <!-- Social links -->
+    <div>
+      <div class="social-label">Follow Us</div>
+      <div class="social-row">
+        <a href="#" class="social-btn">📸 Instagram</a>
+        <a href="#" class="social-btn">💬 WhatsApp</a>
+        <a href="#" class="social-btn">🐦 X / Twitter</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map panel — static embedded map (live map with JS added in final project) -->
+  <div class="map-panel">
+    <h2>Our Location</h2>
+    <iframe
+      class="map-embed"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.408!2d46.6753!3d24.6877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sKing%20Fahd%20Road%2C%20Riyadh%2C%20Saudi%20Arabia!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <br>
+    <a href="https://maps.google.com/?q=King+Fahd+Road+Riyadh+Saudi+Arabia" target="_blank" class="map-link">
+      📍 Open in Google Maps →
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">Dipora</div>
+        <p>Fresh fruit. Pure chocolate.<br>Real indulgence — made in Saudi Arabia.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="products.html">All Products</a>
+        <a href="products.html">Fresh Dipped</a>
+        <a href="products.html">Freeze-Dried</a>
+        <a href="checkout.html">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="admin-login.html">Admin</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">📍 Riyadh, KSA</a>
+        <a href="#">📞 +966 50 000 0000</a>
+        <a href="#">✉ hello@dipora.sa</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <span class="accent">Dipora</span>. All rights reserved.</span>
+      <span>CIS 423 · Web-based Systems · M2</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

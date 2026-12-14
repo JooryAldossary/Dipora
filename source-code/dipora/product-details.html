@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dipora — Product Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .product-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+      padding: 3rem 2rem; max-width: 1100px; margin: 0 auto;
+    }
+    .main-image {
+      border-radius: 20px; height: 400px;
+      overflow: hidden; position: relative;
+    }
+    .main-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .main-image-badge {
+      position: absolute; top: 16px; left: 16px;
+      background-color: var(--honey); color: var(--cacao);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
+    }
+    .product-type-tag {
+      display: inline-block; background-color: var(--leaf-lt); color: var(--leaf);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 20px; margin-bottom: 1rem;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px; font-weight: 700; color: var(--forest);
+      line-height: 1.15; margin-bottom: 0.75rem;
+    }
+    .product-price { font-size: 30px; font-weight: 700; color: var(--berry); margin-bottom: 1.25rem; }
+    .product-desc  { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .meta-tag {
+      background-color: var(--cream2); border: 1px solid var(--border);
+      color: var(--muted); font-size: 12px; padding: 5px 12px; border-radius: 20px;
+    }
+    .stock-info {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--leaf); font-weight: 600; margin-bottom: 1.5rem;
+    }
+    .stock-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--leaf); }
+    .qty-section { margin-bottom: 1.5rem; }
+    .qty-label {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--forest); margin-bottom: 0.6rem;
+    }
+    .qty-control {
+      display: flex; align-items: center;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      overflow: hidden; width: fit-content;
+    }
+    .qty-btn {
+      background-color: white; border: none;
+      width: 42px; height: 42px; font-size: 18px;
+      cursor: pointer; color: var(--forest); font-weight: 700;
+    }
+    .qty-btn:hover { background-color: var(--leaf-lt); }
+    .qty-display {
+      width: 56px; text-align: center; font-size: 16px; font-weight: 700;
+      color: var(--forest); border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border); height: 42px; line-height: 42px;
+    }
+    .action-btns { display: flex; gap: 12px; margin-bottom: 1.5rem; }
+    .action-btns .btn-secondary,
+    .action-btns .btn-primary { flex: 1; text-align: center; cursor: pointer; }
+    .help-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: transparent; border: 1px dashed var(--border);
+      border-radius: 8px; padding: 10px 16px;
+      font-size: 13px; font-family: 'DM Sans', sans-serif;
+      color: var(--muted); cursor: pointer; width: 100%; text-align: left;
+    }
+    .help-btn:hover { border-color: var(--leaf); color: var(--leaf); }
+    .help-box {
+      background-color: var(--leaf-lt); border: 1px solid #A8C8A0;
+      border-radius: 10px; padding: 1rem 1.25rem; margin-top: 0.5rem;
+    }
+    .help-box h4 { font-size: 13px; font-weight: 700; color: var(--forest); margin-bottom: 0.6rem; }
+    .help-box ul { font-size: 12px; color: var(--muted); line-height: 1.9; padding-left: 1.2rem; }
+    .cart-toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background-color: var(--forest); color: #fff;
+      padding: 14px 22px; border-radius: 12px;
+      font-size: 14px; font-weight: 600;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.3s ease; pointer-events: none; z-index: 999;
+    }
+    .cart-toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 768px) {
+      .product-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .product-name { font-size: 26px; }
+      .action-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Dipora</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin-login.html">Admin</a>
+      <a href="checkout.html" class="nav-cart">🛒 Cart</a>
+    </div>
+  </div>
+</nav>
+
+<div style="max-width:1100px;margin:0 auto;padding:1.5rem 2rem 0;">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> /
+    <a href="products.html">Products</a> /
+    <span id="breadcrumb-name">Product</span>
+  </div>
+</div>
+
+<div class="product-layout">
+  <div>
+    <div class="main-image">
+      <div class="main-image-badge" id="product-badge">Featured</div>
+      <img id="product-image" src="" alt="">
+    </div>
+  </div>
+
+  <div>
+    <div class="product-type-tag" id="product-type"></div>
+    <h1 class="product-name" id="product-name"></h1>
+    <div class="product-price" id="product-price"></div>
+    <p class="product-desc" id="product-desc"></p>
+    <div class="meta-row" id="product-meta"></div>
+    <div class="stock-info">
+      <div class="stock-dot"></div>
+      <span id="product-stock"></span>
+    </div>
+
+    <div class="qty-section">
+      <div class="qty-label">Quantity</div>
+      <div class="qty-control">
+        <button class="qty-btn" id="qty-minus">−</button>
+        <div class="qty-display" id="qty-display">1</div>
+        <button class="qty-btn" id="qty-plus">+</button>
+      </div>
+    </div>
+
+    <div class="action-btns">
+      <button class="btn-secondary" id="btn-add-cart">Add to Cart</button>
+      <button class="btn-primary" id="btn-buy-now">Buy Now →</button>
+    </div>
+
+    <button class="help-btn">ℹ️ Help &amp; Product Info</button>
+    <div class="help-box" id="product-help-box">
+      <h4>Product Information</h4>
+      <ul id="product-help-list"></ul>
+    </div>
+  </div>
+</div>
+
+<div class="cart-toast" id="cart-toast">✓ Added to cart!</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">Dipora</div>
+        <p>Fresh fruit. Pure chocolate.<br>Real indulgence — made in Saudi Arabia.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="products.html">All Products</a>
+        <a href="checkout.html">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">📍 Riyadh, KSA</a>
+        <a href="#">✉ hello@dipora.sa</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <span class="accent">Dipora</span>. All rights reserved.</span>
+      <span>CIS 423 · Web-based Systems</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const products = {
+    1: {
+      name: 'Milk Chocolate Strawberry',
+      type: 'Fresh Dipped',
+      price: 65,
+      image: 'images/3.png',
+      desc: 'Juicy, hand-picked strawberries dipped in creamy milk and white chocolate. Made fresh daily and served at peak ripeness. Each box contains approximately 10–12 pieces.',
+      tags: ['🍫 Milk + White Chocolate', '🍓 Strawberry', 'In Stock: 30 units'],
+      stock: 30,
+      helpNotes: ['Made fresh daily — best consumed within 24 hours', 'Keep refrigerated to maintain freshness', 'Contains: Milk chocolate, Strawberry', 'Made in a facility that handles nuts and dairy', 'Delivery available in Riyadh; pickup available in-store']
+    },
+    2: {
+      name: 'Milk Chocolate Raspberry',
+      type: 'Fresh Dipped',
+      price: 70,
+      image: 'images/4.png',
+      desc: 'Fresh raspberries dipped in milk and white chocolate for a perfectly tart-sweet bite. Made fresh daily. Each box contains approximately 10–12 pieces.',
+      tags: ['🍫 Milk + White Chocolate', '🫐 Raspberry', 'In Stock: 25 units'],
+      stock: 25,
+      helpNotes: ['Made fresh daily — best consumed within 24 hours', 'Keep refrigerated to maintain freshness', 'Contains: Milk chocolate, Raspberry', 'Made in a facility that handles nuts and dairy', 'Delivery available in Riyadh; pickup available in-store']
+    },
+    3: {
+      name: 'Peanut Butter Banana',
+      type: 'Fresh Dipped',
+      price: 68,
+      image: 'images/1.png',
+      desc: 'Fresh banana bites coated in rich peanut butter milk chocolate. A crowd favourite. Each box contains approximately 10–12 pieces.',
+      tags: ['🍫 Peanut Butter Chocolate', '🍌 Banana', 'In Stock: 20 units'],
+      stock: 20,
+      helpNotes: ['Made fresh daily — best consumed within 24 hours', 'Keep refrigerated to maintain freshness', 'Contains: Milk chocolate, Peanut butter, Banana', 'Contains peanuts — not suitable for those with nut allergies', 'Delivery available in Riyadh; pickup available in-store']
+    },
+    4: {
+      name: 'Milk Chocolate Blueberry',
+      type: 'Fresh Dipped',
+      price: 68,
+      image: 'images/6.png',
+      desc: 'Fresh blueberries dipped in velvety milk and white chocolate. Sweet and fruity. Each box contains approximately 10–12 pieces.',
+      tags: ['🍫 Milk + White Chocolate', '🫐 Blueberry', 'In Stock: 22 units'],
+      stock: 22,
+      helpNotes: ['Made fresh daily — best consumed within 24 hours', 'Keep refrigerated to maintain freshness', 'Contains: Milk chocolate, Blueberry', 'Made in a facility that handles nuts and dairy', 'Delivery available in Riyadh; pickup available in-store']
+    },
+    5: {
+      name: 'Milk Chocolate Cherry',
+      type: 'Fresh Dipped',
+      price: 72,
+      image: 'images/2.png',
+      desc: 'Plump fresh cherries enrobed in smooth milk and white chocolate. Irresistibly rich. Each box contains approximately 10–12 pieces.',
+      tags: ['🍫 Milk + White Chocolate', '🍒 Cherry', 'In Stock: 18 units'],
+      stock: 18,
+      helpNotes: ['Made fresh daily — best consumed within 24 hours', 'Keep refrigerated to maintain freshness', 'Contains: Milk chocolate, Cherry', 'Made in a facility that handles nuts and dairy', 'Delivery available in Riyadh; pickup available in-store']
+    },
+    6: {
+      name: 'Milk Chocolate Strawberry (FD)',
+      type: 'Freeze-Dried',
+      price: 75,
+      image: 'images/8.png',
+      desc: 'Freeze-dried strawberry pieces with a satisfying crunch, coated in milk and white chocolate. Longer shelf life, same premium taste.',
+      tags: ['🍫 Milk + White Chocolate', '🍓 Strawberry (Freeze-Dried)', 'In Stock: 40 units'],
+      stock: 40,
+      helpNotes: ['Shelf life: up to 6 months unopened', 'Store in a cool, dry place', 'Contains: Milk chocolate, Freeze-dried Strawberry', 'Made in a facility that handles nuts and dairy', 'Delivery available in Riyadh; pickup available in-store']
+    },
+    7: {
+      name: 'Milk Chocolate Raspberry (FD)',
+      type: 'Freeze-Dried',
+      price: 75,
+      image: 'images/9.png',
+      desc: 'Intensely tart freeze-dried raspberries wrapped in creamy milk and white chocolate. A bold flavour experience.',
+      tags: ['🍫 Milk + White Chocolate', '🫐 Raspberry (Freeze-Dried)', 'In Stock: 35 units'],
+      stock: 35,
+      helpNotes: ['Shelf life: up to 6 months unopened', 'Store in a cool, dry place', 'Contains: Milk chocolate, Freeze-dried Raspberry', 'Made in a facility that handles nuts and dairy', 'Delivery available in Riyadh; pickup available in-store']
+    },
+    8: {
+      name: 'White Chocolate Blueberry (FD)',
+      type: 'Freeze-Dried',
+      price: 78,
+      image: 'images/10.png',
+      desc: 'Crunchy freeze-dried blueberries drizzled in smooth crème white chocolate. Simply divine.',
+      tags: ['🍫 White Chocolate', '🫐 Blueberry (Freeze-Dried)', 'In Stock: 30 units'],
+      stock: 30,
+      helpNotes: ['Shelf life: up to 6 months unopened', 'Store in a cool, dry place', 'Contains: White chocolate, Freeze-dried Blueberry', 'Made in a facility that handles nuts and dairy', 'Delivery available in Riyadh; pickup available in-store']
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id')) || 1;
+  const product = products[id] || products[1];
+
+  // Populate page
+  document.title = 'Dipora — ' + product.name;
+  document.getElementById('breadcrumb-name').textContent = product.name;
+  document.getElementById('product-image').src = product.image;
+  document.getElementById('product-image').alt = product.name;
+  document.getElementById('product-badge').textContent = product.type === 'Freeze-Dried' ? 'Freeze-Dried' : 'Featured';
+  document.getElementById('product-type').textContent = product.type;
+  document.getElementById('product-name').textContent = product.name;
+  document.getElementById('product-price').textContent = 'SAR ' + product.price + '.00';
+  document.getElementById('product-desc').textContent = product.desc;
+  document.getElementById('product-stock').innerHTML = 'In Stock — <strong>' + product.stock + ' units available</strong>';
+
+  const metaRow = document.getElementById('product-meta');
+  product.tags.forEach(function(tag) {
+    const span = document.createElement('span');
+    span.className = 'meta-tag';
+    span.textContent = tag;
+    metaRow.appendChild(span);
+  });
+
+  const helpList = document.getElementById('product-help-list');
+  product.helpNotes.forEach(function(note) {
+    const li = document.createElement('li');
+    li.textContent = note;
+    helpList.appendChild(li);
+  });
+
+  // Quantity control
+  let qty = 1;
+  document.getElementById('qty-minus').addEventListener('click', function() {
+    if (qty > 1) { qty--; document.getElementById('qty-display').textContent = qty; }
+  });
+  document.getElementById('qty-plus').addEventListener('click', function() {
+    qty++; document.getElementById('qty-display').textContent = qty;
+  });
+
+  // Cart helpers
+  function getCart() {
+    return JSON.parse(localStorage.getItem('dipora_cart') || '[]');
+  }
+  function saveCart(cart) {
+    localStorage.setItem('dipora_cart', JSON.stringify(cart));
+  }
+  function addToCart() {
+    const cart = getCart();
+    const existing = cart.find(function(item) { return item.id === id; });
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      cart.push({ id: id, name: product.name, type: product.type, price: product.price, image: product.image, qty: qty });
+    }
+    saveCart(cart);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('cart-toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 2500);
+  }
+
+  document.getElementById('btn-add-cart').addEventListener('click', function() {
+    addToCart();
+    showToast('✓ Added to cart!');
+  });
+
+  document.getElementById('btn-buy-now').addEventListener('click', function() {
+    addToCart();
+    window.location.href = 'checkout.html';
+  });
+</script>
+
+</body>
+</html>

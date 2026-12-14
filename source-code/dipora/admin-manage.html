@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dipora — Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background-color: #f0ece0; display: flex; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 220px; background-color: var(--forest);
+      min-height: 100vh; display: flex; flex-direction: column;
+      flex-shrink: 0; position: fixed; top: 0; left: 0; height: 100%;
+    }
+    .sidebar-logo {
+      font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+      color: var(--cream); padding: 1.75rem 1.5rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .sidebar-sub {
+      font-size: 10px; color: #6A9A72; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-nav { padding: 1rem 0; flex: 1; }
+    .nav-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.75rem 1.5rem; font-size: 13px; color: #A8C8A0;
+      border-left: 3px solid transparent; text-decoration: none;
+    }
+    .nav-item:hover,
+    .nav-item.active { background-color: rgba(255,255,255,0.06); color: var(--cream); border-left-color: var(--honey); }
+    .nav-item .ico { font-size: 16px; width: 20px; text-align: center; }
+    .sidebar-foot { padding: 1.5rem; }
+    .btn-logout {
+      display: block; width: 100%; background-color: var(--berry); color: #fff;
+      border: none; border-radius: 8px; padding: 10px; font-size: 13px;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer;
+      text-align: center; text-decoration: none;
+    }
+    .btn-logout:hover { opacity: 0.85; }
+
+    /* ── Main ── */
+    .main { margin-left: 220px; flex: 1; min-height: 100vh; }
+    .topbar {
+      background-color: white; border-bottom: 1px solid var(--border);
+      padding: 0 2rem; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar-title { font-size: 16px; font-weight: 700; color: var(--forest); }
+    .topbar-user {
+      font-size: 13px; color: var(--muted); background-color: var(--leaf-lt);
+      padding: 6px 14px; border-radius: 20px;
+    }
+    .content { padding: 2rem; }
+
+    /* ── Stats ── */
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card {
+      background-color: white; border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem 1.5rem;
+    }
+    .stat-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #888; margin-bottom: 0.5rem; }
+    .stat-val { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--forest); }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* ── Toolbar ── */
+    .toolbar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .toolbar input {
+      flex: 1; background-color: white; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 16px; font-size: 14px;
+      font-family: 'DM Sans', sans-serif; color: var(--cacao); outline: none;
+    }
+    .toolbar input:focus { border-color: var(--leaf); }
+    .btn-add {
+      background-color: var(--forest); color: var(--cream);
+      border: none; border-radius: 10px; padding: 10px 20px;
+      font-size: 13px; font-family: 'DM Sans', sans-serif; font-weight: 700;
+      cursor: pointer; white-space: nowrap; text-decoration: none;
+    }
+    .btn-add:hover { background-color: var(--leaf); }
+
+    /* ── Table ── */
+    .table-card {
+      background-color: white; border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+    }
+    .table-hdr { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .table-hdr h3 { font-size: 14px; font-weight: 700; color: var(--forest); }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background-color: #f8f6f0; }
+    th {
+      text-align: left; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: #888;
+      padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.9rem 1rem; font-size: 13px; color: var(--cacao);
+      border-bottom: 1px solid #f0ece0; vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background-color: #faf8f2; }
+
+    .prod-thumb {
+      width: 46px; height: 46px; border-radius: 10px;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .prod-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .type-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .badge-fresh  { background-color: var(--leaf-lt); color: var(--leaf); }
+    .badge-freeze { background-color: #e8e0ff; color: #5030a0; }
+
+    .tbl-edit {
+      background-color: var(--honey-lt); color: var(--cacao);
+      border: 1px solid #d4b84a; border-radius: 6px; padding: 4px 12px;
+      font-size: 12px; font-family: 'DM Sans', sans-serif; font-weight: 600;
+      cursor: pointer; margin-right: 4px; text-decoration: none;
+    }
+    .tbl-edit:hover { background-color: var(--honey); }
+    .tbl-del {
+      background-color: var(--berry-lt); color: var(--berry);
+      border: 1px solid #f0b8c4; border-radius: 6px; padding: 4px 12px;
+      font-size: 12px; font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer;
+    }
+    .tbl-del:hover { background-color: var(--berry); color: white; }
+
+    /* ── Add/Edit Modal (hidden by default, shown with CSS :target or onclick) ── */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%; background-color: rgba(28,56,32,0.6);
+      z-index: 200; align-items: center; justify-content: center; padding: 2rem;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background-color: var(--cream); border-radius: 18px; padding: 2.5rem;
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+    }
+    .modal h2 {
+      font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700;
+      color: var(--forest); margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .upload-area {
+      border: 2px dashed var(--border); border-radius: 10px; padding: 1.5rem;
+      text-align: center; cursor: pointer; margin-bottom: 1rem;
+    }
+    .upload-area:hover { border-color: var(--leaf); }
+    .upload-area p { font-size: 13px; color: var(--muted); margin-top: 0.5rem; }
+    .modal-footer { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .btn-save {
+      background-color: var(--forest); color: var(--cream); border: none;
+      border-radius: 10px; padding: 12px 28px; font-size: 14px;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; cursor: pointer; flex: 1;
+    }
+    .btn-save:hover { background-color: var(--leaf); }
+    .btn-cancel {
+      background-color: transparent; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 28px; font-size: 14px;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer;
+    }
+
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">Dipora</div>
+  <div class="sidebar-sub">Admin Panel</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active"><span class="ico">📦</span> Products</a>
+    <a href="#" class="nav-item"><span class="ico">📋</span> Orders</a>
+    <a href="#" class="nav-item"><span class="ico">👥</span> Customers</a>
+    <a href="index.html" class="nav-item"><span class="ico">🌐</span> View Site</a>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="admin-login.html" class="btn-logout">Sign Out</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="topbar">
+    <div class="topbar-title">Product Management</div>
+    <div class="topbar-user">👤 admin</div>
+  </div>
+
+  <div class="content">
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-lbl">Total Products</div>
+        <div class="stat-val">8</div>
+        <div class="stat-sub">In inventory</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-lbl">Fresh Dipped</div>
+        <div class="stat-val">5</div>
+        <div class="stat-sub">Type 1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-lbl">Freeze-Dried</div>
+        <div class="stat-val">3</div>
+        <div class="stat-sub">Type 2</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-lbl">Avg. Price</div>
+        <div class="stat-val">SAR 68</div>
+        <div class="stat-sub">Per product</div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <input type="text" placeholder="🔍  Search by name, type, fruit, chocolate…">
+      <button class="btn-add" onclick="document.getElementById('addModal').classList.add('show')">+ Add Product</button>
+    </div>
+
+    <!-- Products Table — columns match DB products table fields -->
+    <div class="table-card">
+      <div class="table-hdr"><h3>All Products</h3></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Fruit</th>
+            <th>Chocolate</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Featured</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Row 1: product_id=1 -->
+          <tr>
+            <td><div class="prod-thumb"><img src="images/3.png" alt="Dark Chocolate Strawberry"></div></td>
+            <td><strong>Dark Chocolate Strawberry</strong><br><span style="font-size:11px;color:#aaa;">3.png</span></td>
+            <td><span class="type-badge badge-fresh">Fresh Dipped</span></td>
+            <td>Strawberry</td>
+            <td>Dark</td>
+            <td><strong>SAR 65</strong></td>
+            <td>30</td>
+            <td>⭐</td>
+            <td>
+              <button class="tbl-edit" onclick="document.getElementById('editModal').classList.add('show')">Edit</button>
+              <button class="tbl-del" onclick="document.getElementById('deleteModal').classList.add('show')">Delete</button>
+            </td>
+          </tr>
+          <!-- Row 2: product_id=2 -->
+          <tr>
+            <td><div class="prod-thumb"><img src="images/5.png" alt="Milk Chocolate Mango"></div></td>
+            <td><strong>Milk Chocolate Mango</strong><br><span style="font-size:11px;color:#aaa;">5.png</span></td>
+            <td><span class="type-badge badge-fresh">Fresh Dipped</span></td>
+            <td>Mango</td>
+            <td>Milk</td>
+            <td><strong>SAR 70</strong></td>
+            <td>25</td>
+            <td>⭐</td>
+            <td>
+              <button class="tbl-edit" onclick="document.getElementById('editModal').classList.add('show')">Edit</button>
+              <button class="tbl-del" onclick="document.getElementById('deleteModal').classList.add('show')">Delete</button>
+            </td>
+          </tr>
+          <!-- Row 3: product_id=3 -->
+          <tr>
+            <td><div class="prod-thumb"><img src="images/4.png" alt="White Chocolate Raspberry"></div></td>
+            <td><strong>White Chocolate Raspberry</strong><br><span style="font-size:11px;color:#aaa;">4.png</span></td>
+            <td><span class="type-badge badge-freeze">Freeze-Dried</span></td>
+            <td>Raspberry</td>
+            <td>White</td>
+            <td><strong>SAR 75</strong></td>
+            <td>20</td>
+            <td>⭐</td>
+            <td>
+              <button class="tbl-edit" onclick="document.getElementById('editModal').classList.add('show')">Edit</button>
+              <button class="tbl-del" onclick="document.getElementById('deleteModal').classList.add('show')">Delete</button>
+            </td>
+          </tr>
+          <!-- Row 4: product_id=4 -->
+          <tr>
+            <td><div class="prod-thumb"><img src="images/1.png" alt="Dark Chocolate Banana"></div></td>
+            <td><strong>Dark Chocolate Banana</strong><br><span style="font-size:11px;color:#aaa;">1.png</span></td>
+            <td><span class="type-badge badge-freeze">Freeze-Dried</span></td>
+            <td>Banana</td>
+            <td>Dark</td>
+            <td><strong>SAR 60</strong></td>
+            <td>35</td>
+            <td>⭐</td>
+            <td>
+              <button class="tbl-edit" onclick="document.getElementById('editModal').classList.add('show')">Edit</button>
+              <button class="tbl-del" onclick="document.getElementById('deleteModal').classList.add('show')">Delete</button>
+            </td>
+          </tr>
+          <!-- Row 5: product_id=5 -->
+          <tr>
+            <td><div class="prod-thumb"><img src="images/6.png" alt="Milk Chocolate Blueberry"></div></td>
+            <td><strong>Milk Chocolate Blueberry</strong><br><span style="font-size:11px;color:#aaa;">6.png</span></td>
+            <td><span class="type-badge badge-fresh">Fresh Dipped</span></td>
+            <td>Blueberry</td>
+            <td>Milk</td>
+            <td><strong>SAR 68</strong></td>
+            <td>18</td>
+            <td>—</td>
+            <td>
+              <button class="tbl-edit" onclick="document.getElementById('editModal').classList.add('show')">Edit</button>
+              <button class="tbl-del" onclick="document.getElementById('deleteModal').classList.add('show')">Delete</button>
+            </td>
+          </tr>
+          <!-- Row 6: product_id=6 -->
+          <tr>
+            <td><div class="prod-thumb"><img src="images/8.png" alt="Milk Chocolate Strawberry FD"></div></td>
+            <td><strong>Milk Chocolate Strawberry (FD)</strong><br><span style="font-size:11px;color:#aaa;">8.png</span></td>
+            <td><span class="type-badge badge-freeze">Freeze-Dried</span></td>
+            <td>Strawberry</td>
+            <td>Milk</td>
+            <td><strong>SAR 72</strong></td>
+            <td>22</td>
+            <td>—</td>
+            <td>
+              <button class="tbl-edit" onclick="document.getElementById('editModal').classList.add('show')">Edit</button>
+              <button class="tbl-del" onclick="document.getElementById('deleteModal').classList.add('show')">Delete</button>
+            </td>
+          </tr>
+          <!-- Row 7: product_id=7 -->
+          <tr>
+            <td><div class="prod-thumb"><img src="images/9.png" alt="Dark Chocolate Raspberry"></div></td>
+            <td><strong>Dark Chocolate Raspberry</strong><br><span style="font-size:11px;color:#aaa;">9.png</span></td>
+            <td><span class="type-badge badge-fresh">Fresh Dipped</span></td>
+            <td>Raspberry</td>
+            <td>Dark</td>
+            <td><strong>SAR 75</strong></td>
+            <td>12</td>
+            <td>—</td>
+            <td>
+              <button class="tbl-edit" onclick="document.getElementById('editModal').classList.add('show')">Edit</button>
+              <button class="tbl-del" onclick="document.getElementById('deleteModal').classList.add('show')">Delete</button>
+            </td>
+          </tr>
+          <!-- Row 8: product_id=8 -->
+          <tr>
+            <td><div class="prod-thumb"><img src="images/7.png" alt="White Chocolate Mango"></div></td>
+            <td><strong>White Chocolate Mango</strong><br><span style="font-size:11px;color:#aaa;">7.png</span></td>
+            <td><span class="type-badge badge-fresh">Fresh Dipped</span></td>
+            <td>Mango</td>
+            <td>White</td>
+            <td><strong>SAR 72</strong></td>
+            <td>8</td>
+            <td>—</td>
+            <td>
+              <button class="tbl-edit" onclick="document.getElementById('editModal').classList.add('show')">Edit</button>
+              <button class="tbl-del" onclick="document.getElementById('deleteModal').classList.add('show')">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     ADD PRODUCT MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <h2>Add New Product</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Product Name</label>
+        <input class="form-input" placeholder="e.g. Dark Chocolate Mango">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price (SAR)</label>
+        <input class="form-input" type="number" placeholder="e.g. 65">
+      </div>
+    </div>
+    <div class="form-row">
+      <!-- type_id → product_types table -->
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-select">
+          <option>Fresh Dipped</option>
+          <option>Freeze-Dried</option>
+        </select>
+      </div>
+      <!-- stock → products.stock -->
+      <div class="form-group">
+        <label class="form-label">Stock</label>
+        <input class="form-input" type="number" placeholder="e.g. 25">
+      </div>
+    </div>
+    <div class="form-row">
+      <!-- fruit_id → fruits table -->
+      <div class="form-group">
+        <label class="form-label">Fruit</label>
+        <select class="form-select">
+          <option>Strawberry</option>
+          <option>Mango</option>
+          <option>Raspberry</option>
+          <option>Banana</option>
+          <option>Blueberry</option>
+        </select>
+      </div>
+      <!-- chocolate_id → chocolate_types table -->
+      <div class="form-group">
+        <label class="form-label">Chocolate</label>
+        <select class="form-select">
+          <option>Dark</option>
+          <option>Milk</option>
+          <option>White</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" rows="3" placeholder="Short product description…"></textarea>
+    </div>
+    <!-- image_filename → products.image_filename -->
+    <div class="form-group">
+      <label class="form-label">Product Image</label>
+      <div class="upload-area" id="addUploadArea" onclick="document.getElementById('addImageInput').click()">
+        <img id="addImagePreview" src="" alt="" style="display:none;max-width:100%;max-height:140px;border-radius:8px;margin-bottom:0.5rem;">
+        <div id="addUploadIcon" style="font-size:32px;">📷</div>
+        <p id="addUploadText">Click to upload image</p>
+        <input type="file" id="addImageInput" accept="image/*" style="display:none;" onchange="previewImage(this,'addImagePreview','addUploadIcon','addUploadText')">
+      </div>
+    </div>
+    <!-- is_featured → products.is_featured -->
+    <div class="form-group" style="display:flex;align-items:center;gap:.75rem;">
+      <input type="checkbox" id="featAdd" style="width:16px;height:16px;">
+      <label class="form-label" for="featAdd" style="margin:0;cursor:pointer;">Mark as Featured (shown on homepage)</label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="document.getElementById('addModal').classList.remove('show')">Cancel</button>
+      <button class="btn-save"   onclick="document.getElementById('addModal').classList.remove('show')">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     EDIT PRODUCT MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h2>Edit Product</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Product Name</label>
+        <input class="form-input" value="Dark Chocolate Strawberry">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price (SAR)</label>
+        <input class="form-input" type="number" value="65">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-select">
+          <option selected>Fresh Dipped</option>
+          <option>Freeze-Dried</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Stock</label>
+        <input class="form-input" type="number" value="30">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Fruit</label>
+        <select class="form-select">
+          <option selected>Strawberry</option>
+          <option>Mango</option>
+          <option>Raspberry</option>
+          <option>Banana</option>
+          <option>Blueberry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Chocolate</label>
+        <select class="form-select">
+          <option selected>Dark</option>
+          <option>Milk</option>
+          <option>White</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" rows="3">Juicy strawberries hand-dipped in rich Belgian dark chocolate. Served fresh daily.</textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Product Image</label>
+      <div class="upload-area" id="editUploadArea" onclick="document.getElementById('editImageInput').click()">
+        <img id="editImagePreview" src="images/3.png" alt="" style="max-width:100%;max-height:140px;border-radius:8px;margin-bottom:0.5rem;">
+        <div id="editUploadIcon" style="display:none;font-size:32px;">📷</div>
+        <p id="editUploadText">dark-strawberry.jpg — click to replace</p>
+        <input type="file" id="editImageInput" accept="image/*" style="display:none;" onchange="previewImage(this,'editImagePreview','editUploadIcon','editUploadText')">
+      </div>
+    </div>
+    <div class="form-group" style="display:flex;align-items:center;gap:.75rem;">
+      <input type="checkbox" id="featEdit" checked style="width:16px;height:16px;">
+      <label class="form-label" for="featEdit" style="margin:0;cursor:pointer;">Mark as Featured</label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="document.getElementById('editModal').classList.remove('show')">Cancel</button>
+      <button class="btn-save"   onclick="document.getElementById('editModal').classList.remove('show')">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DELETE CONFIRMATION MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal" style="max-width:420px;text-align:center;">
+    <div style="font-size:48px;margin-bottom:1rem;">🗑️</div>
+    <h2>Delete Product?</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:1.5rem;line-height:1.6;">
+      Are you sure you want to delete "Dark Chocolate Strawberry"? This action cannot be undone.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;">
+      <button class="btn-cancel" onclick="document.getElementById('deleteModal').classList.remove('show')">Cancel</button>
+      <button style="background-color:var(--berry);color:white;border:none;border-radius:10px;padding:12px 28px;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:700;cursor:pointer;"
+              onclick="document.getElementById('deleteModal').classList.remove('show')">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function previewImage(input, previewId, iconId, textId) {
+    var file = input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var preview = document.getElementById(previewId);
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+      document.getElementById(iconId).style.display = 'none';
+      document.getElementById(textId).textContent = file.name + ' — click to replace';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  document.querySelector('.toolbar input').addEventListener('input', function () {
+    var query = this.value.toLowerCase().trim();
+    var rows = document.querySelectorAll('tbody tr');
+    rows.forEach(function (row) {
+      var text = row.innerText.toLowerCase();
+      row.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
