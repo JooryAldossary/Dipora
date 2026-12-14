@@ -23,10 +23,10 @@ HTML, CSS, JavaScript, PHP and MySQL.
 
 Developed collaboratively as part of the Web-Based Systems course at Imam Abdulrahman Bin Faisal University.
 
-- Joory Ali Aldossary
-- Ameera Jaber Alrashdi
-- Abrar Ahmad Alkhalifah
-- Kholod Alawi Alattas
-- Ruaa Yasser Alghamdi
-- Sukainah Hussain Alhasan
-- Wasan Mohammed Alzahrani
+- Joory Aldossary
+- Ameera Alrashdi
+- Abrar Alkhalifah
+- Kholod Alattas
+- Ruaa Alghamdi
+- Sukainah Alhasan
+- Wasan Alzahrani
